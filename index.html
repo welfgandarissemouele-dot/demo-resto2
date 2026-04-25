@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍔 BurgerKing Congo — Aperçu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --y: #FFD600; --y2: #FFC300;
+  --bk: #080808; --bk2: #101010; --bk3: #181818; --bk4: #202020;
+  --wh: #FFFFFF; --gray: rgba(255,255,255,.55);
+  --red: #E53935; --green: #2E7D32;
+  --ff: 'Outfit', sans-serif;
+  --fd: 'Bebas Neue', sans-serif;
+  --r: 14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bk);color:var(--wh);font-family:var(--ff);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bk2);}
+::-webkit-scrollbar-thumb{background:var(--y);border-radius:3px;}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;animation:fadeIn .35s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAVBAR ── */
+nav{
+  position:sticky;top:0;z-index:999;
+  background:rgba(8,8,8,.96);backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(255,214,0,.1);
+  padding:.9rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-family:var(--fd);font-size:1.9rem;color:var(--y);letter-spacing:.06em;cursor:pointer;}
+.brand span{color:var(--wh);}
+.nav-links{display:flex;gap:.3rem;align-items:center;}
+.nav-link{
+  color:rgba(255,255,255,.6);text-decoration:none;
+  font-size:.88rem;font-weight:500;letter-spacing:.04em;
+  padding:.45rem .9rem;border-radius:50px;
+  cursor:pointer;transition:all .2s;border:none;background:none;
+}
+.nav-link:hover{color:var(--y);}
+.nav-link.active{color:var(--y);}
+.cart-nav{
+  background:var(--y);color:var(--bk);font-weight:700;
+  border-radius:50px;padding:.45rem 1.1rem;
+  font-size:.88rem;cursor:pointer;border:none;
+  display:flex;align-items:center;gap:.5rem;
+  transition:all .2s;position:relative;
+}
+.cart-nav:hover{background:var(--y2);transform:scale(1.04);}
+.cart-badge{
+  background:var(--red);color:#fff;font-size:.62rem;font-weight:700;
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:absolute;top:-7px;right:-7px;
+  border:2px solid var(--bk);
+}
+
+/* ── BUTTONS ── */
+.btn-y{background:var(--y);color:var(--bk);font-weight:700;border-radius:50px;border:none;padding:.75rem 1.8rem;cursor:pointer;font-family:var(--ff);font-size:.95rem;letter-spacing:.04em;transition:all .25s;}
+.btn-y:hover{background:var(--y2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,214,0,.3);}
+.btn-o{border:2px solid var(--y);color:var(--y);background:transparent;border-radius:50px;padding:.7rem 1.6rem;cursor:pointer;font-family:var(--ff);font-weight:700;font-size:.9rem;transition:all .25s;}
+.btn-o:hover{background:var(--y);color:var(--bk);transform:translateY(-2px);}
+.btn-wa{background:#25D366;color:#fff;font-weight:700;border-radius:50px;border:none;padding:.8rem 1.8rem;cursor:pointer;font-family:var(--ff);font-size:.95rem;display:inline-flex;align-items:center;gap:.5rem;transition:all .25s;}
+.btn-wa:hover{background:#1EBE5D;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3);}
+
+/* ── SECTION HELPERS ── */
+.sec-label{color:var(--y);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.4rem;}
+.sec-title{font-family:var(--fd);font-size:clamp(2rem,4vw,3.2rem);letter-spacing:.04em;line-height:1.05;}
+.sec-title span{color:var(--y);}
+.divider{width:48px;height:3px;background:var(--y);border-radius:2px;margin:.5rem 0 1.2rem;}
+
+/* ══════════════════════════════════
+   HOME PAGE
+══════════════════════════════════ */
+.hero{
+  min-height:91vh;background:var(--bk);
+  position:relative;display:flex;align-items:center;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 75% 65% at 65% 55%,rgba(255,214,0,.11) 0%,transparent 70%),
+             radial-gradient(ellipse 45% 45% at 80% 20%,rgba(255,193,7,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:38px 38px;pointer-events:none;
+}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;width:100%;}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:50px;padding:.4rem 1rem;font-size:.78rem;color:rgba(255,255,255,.7);letter-spacing:.05em;margin-bottom:1.2rem;}
+.hero-h1{font-family:var(--fd);font-size:clamp(3.2rem,6.5vw,6.5rem);line-height:.92;letter-spacing:.04em;animation:slideUp .8s ease both;}
+.hero-h1 .accent{color:var(--y);display:block;}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.6);max-width:400px;line-height:1.6;margin:1.1rem 0 1.8rem;animation:slideUp .9s .1s ease both;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:slideUp 1s .2s ease both;}
+.hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08);animation:slideUp 1s .35s ease both;}
+.stat-n{font-family:var(--fd);font-size:2.2rem;color:var(--y);line-height:1;}
+.stat-l{font-size:.72rem;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;}
+.hero-img-wrap{display:flex;justify-content:center;align-items:center;animation:float 4s ease-in-out infinite;}
+.hero-img-wrap::before{content:'';position:absolute;width:420px;height:420px;background:radial-gradient(circle,rgba(255,214,0,.08) 0%,transparent 70%);border-radius:50%;}
+.burger-emoji{font-size:18rem;line-height:1;filter:drop-shadow(0 30px 60px rgba(0,0,0,.8));position:relative;z-index:1;}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* Featured row */
+.featured-row{background:var(--bk2);padding:3rem 2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.06);}
+.feat-pill{background:var(--bk3);border:1px solid rgba(255,255,255,.07);border-radius:60px;padding:.6rem 1.4rem;font-size:.85rem;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:.5rem;transition:all .2s;cursor:pointer;}
+.feat-pill:hover{border-color:rgba(255,214,0,.3);color:var(--y);}
+
+/* Popular */
+.popular{padding:90px 2rem;background:var(--bk2);max-width:1200px;margin:0 auto;}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem;}
+
+/* Product Card */
+.pcard{
+  background:var(--bk3);border:1px solid rgba(255,255,255,.06);
+  border-radius:18px;overflow:hidden;
+  transition:all .3s cubic-bezier(.25,.8,.25,1);
+  position:relative;cursor:pointer;
+}
+.pcard:hover{transform:translateY(-8px);border-color:rgba(255,214,0,.28);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,214,0,.08);}
+.pcard-img{height:190px;background:var(--bk4);display:flex;align-items:center;justify-content:center;font-size:5.5rem;overflow:hidden;transition:transform .4s;}
+.pcard:hover .pcard-img{transform:scale(1.07);}
+.pcard-body{padding:1.1rem 1.2rem 1.3rem;}
+.pcard-cat{font-size:.7rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;}
+.pcard-name{font-family:var(--fd);font-size:1.25rem;letter-spacing:.03em;margin-bottom:.3rem;}
+.pcard-desc{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.4;margin-bottom:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center;}
+.price{font-family:var(--fd);font-size:1.3rem;color:var(--y);}
+.price-old{font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:line-through;display:block;line-height:1;}
+.add-btn{background:var(--y);color:var(--bk);border:none;border-radius:50px;padding:.45rem 1rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:var(--ff);}
+.add-btn:hover{background:var(--y2);transform:scale(1.06);}
+.add-btn.added{background:#25D366;color:#fff;}
+/* Badges */
+.badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:3px;}
+.badge{font-size:.65rem;font-weight:700;letter-spacing:.05em;border-radius:50px;padding:.25rem .65rem;display:inline-block;}
+.b-pop{background:var(--y);color:var(--bk);}
+.b-promo{background:var(--red);color:#fff;}
+.b-new{background:#1565C0;color:#fff;}
+.b-out{background:rgba(255,255,255,.1);color:rgba(255,255,255,.4);}
+
+/* CTA */
+.cta-sec{
+  padding:80px 2rem;
+  background:linear-gradient(135deg,var(--bk2),var(--bk3));
+  border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta-sec::before{content:'🍔';position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-size:20rem;opacity:.03;pointer-events:none;}
+.cta-inner{max-width:600px;margin:0 auto;position:relative;}
+
+/* Features */
+.feats{padding:80px 2rem;max-width:1200px;margin:0 auto;}
+.feats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.feat-card{background:var(--bk3);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:2rem;text-align:center;transition:all .3s;}
+.feat-card:hover{border-color:rgba(255,214,0,.2);transform:translateY(-4px);}
+.feat-icon{font-size:2.4rem;display:block;margin-bottom:1rem;}
+
+/* ══════════════════════════════════
+   MENU PAGE
+══════════════════════════════════ */
+.menu-hero{padding:60px 2rem 40px;background:linear-gradient(135deg,var(--bk),var(--bk3));border-bottom:1px solid rgba(255,255,255,.06);}
+.menu-hero-inner{max-width:1200px;margin:0 auto;}
+.search-wrap{position:relative;max-width:420px;margin-top:1.5rem;}
+.search-ico{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.3);font-size:1rem;}
+.search-inp{
+  background:var(--bk3);border:1px solid rgba(255,255,255,.12);
+  color:var(--wh);border-radius:50px;padding:.7rem 1rem .7rem 2.8rem;
+  width:100%;font-family:var(--ff);font-size:.9rem;outline:none;transition:border-color .2s;
+}
+.search-inp:focus{border-color:var(--y);}
+.search-inp::placeholder{color:rgba(255,255,255,.28);}
+.cat-sticky{
+  position:sticky;top:62px;z-index:100;
+  background:rgba(8,8,8,.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  padding:.8rem 2rem;
+  display:flex;gap:.6rem;overflow-x:auto;
+  scrollbar-width:none;
+}
+.cat-sticky::-webkit-scrollbar{display:none;}
+.cat-btn{background:none;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);border-radius:50px;padding:.38rem .9rem;font-family:var(--ff);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.cat-btn:hover,.cat-btn.active{background:var(--y);color:var(--bk);border-color:var(--y);}
+.menu-body{max-width:1200px;margin:0 auto;padding:3rem 2rem 5rem;}
+.cat-section{margin-bottom:3.5rem;}
+.cat-head{font-family:var(--fd);font-size:2rem;border-left:4px solid var(--y);padding-left:1rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem;}
+
+/* ══════════════════════════════════
+   CART PAGE
+══════════════════════════════════ */
+.cart-page{max-width:1200px;margin:0 auto;padding:3rem 2rem 5rem;}
+.cart-grid{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start;}
+.cart-box{background:var(--bk3);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;}
+.cart-row{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s;}
+.cart-row:last-child{border-bottom:none;}
+.cart-row:hover{background:rgba(255,255,255,.025);}
+.cart-thumb{width:68px;height:68px;border-radius:12px;background:var(--bk4);display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;border:1px solid rgba(255,255,255,.07);}
+.cart-name{font-family:var(--fd);font-size:1.1rem;}
+.cart-sub{font-size:.78rem;color:rgba(255,255,255,.4);}
+.qty-ctrl{display:inline-flex;align-items:center;background:var(--bk4);border-radius:50px;border:1px solid rgba(255,255,255,.1);}
+.qty-b{background:none;border:none;color:var(--y);font-size:1.1rem;font-weight:700;width:34px;height:34px;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;border-radius:50px;}
+.qty-b:hover{background:rgba(255,214,0,.12);}
+.qty-v{width:36px;text-align:center;font-weight:700;font-size:.9rem;}
+.cart-price{font-family:var(--fd);font-size:1.15rem;color:var(--y);min-width:110px;text-align:right;}
+.rm-btn{background:none;border:none;color:rgba(255,255,255,.25);cursor:pointer;font-size:1.1rem;padding:.4rem;transition:color .2s;border-radius:8px;}
+.rm-btn:hover{color:var(--red);}
+/* Summary */
+.summary{background:var(--bk3);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:1.7rem;position:sticky;top:90px;}
+.sum-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.88rem;color:rgba(255,255,255,.6);}
+.sum-total{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 0;font-family:var(--fd);font-size:1.5rem;}
+.sum-total span:last-child{color:var(--y);}
+.wa-order{background:#25D366;color:#fff;font-weight:700;border-radius:50px;padding:.95rem;font-size:.95rem;border:none;width:100%;cursor:pointer;font-family:var(--ff);display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1.2rem;transition:all .25s;}
+.wa-order:hover{background:#1EBE5D;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3);}
+.msg-preview{margin-top:1.2rem;padding:1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;font-size:.78rem;color:rgba(255,255,255,.5);font-family:monospace;line-height:1.6;white-space:pre-wrap;}
+
+/* ══════════════════════════════════
+   ADMIN DASHBOARD
+══════════════════════════════════ */
+.admin-wrap{display:flex;min-height:calc(100vh - 63px);}
+.sidebar{width:250px;background:#0D0D0D;border-right:1px solid rgba(255,255,255,.07);padding:1.2rem 0;flex-shrink:0;}
+.sb-section{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.25);padding:.8rem 1.4rem .3rem;}
+.sb-link{display:flex;align-items:center;gap:.7rem;padding:.62rem 1.4rem;color:rgba(255,255,255,.55);text-decoration:none;font-size:.88rem;font-weight:500;border-left:3px solid transparent;cursor:pointer;transition:all .18s;border:none;background:none;width:100%;text-align:left;}
+.sb-link:hover{color:#fff;background:rgba(255,255,255,.04);}
+.sb-link.active{color:var(--y);background:rgba(255,214,0,.07);border-left:3px solid var(--y);}
+.sb-icon{font-size:1rem;opacity:.8;}
+.admin-main{flex:1;padding:2rem;overflow-x:hidden;}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;}
+.admin-title{font-family:var(--fd);font-size:1.9rem;letter-spacing:.04em;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
+.stat-card{background:var(--bk3);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.4rem;transition:border-color .2s;}
+.stat-card:hover{border-color:rgba(255,214,0,.2);}
+.s-num{font-size:1.9rem;font-weight:800;color:var(--y);line-height:1;}
+.s-lbl{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:.3rem;}
+.s-icon{font-size:1.8rem;opacity:.3;}
+.admin-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+.acard{background:var(--bk3);border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;}
+.acard-head{background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.07);padding:.9rem 1.3rem;font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:.5rem;}
+.acard-body{padding:1.3rem;}
+/* Chart */
+.chart{display:flex;align-items:flex-end;gap:7px;height:110px;}
+.bar{flex:1;background:linear-gradient(to top,rgba(255,214,0,.85),rgba(255,214,0,.25));border-radius:4px 4px 0 0;min-height:4px;position:relative;transition:opacity .2s;cursor:default;}
+.bar:hover{opacity:.8;}
+.bar::before{content:attr(data-val);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--y);white-space:nowrap;}
+.chart-lbls{display:flex;gap:7px;margin-top:.4rem;}
+.chart-lbl{flex:1;text-align:center;font-size:.63rem;color:rgba(255,255,255,.3);}
+/* Table */
+.atbl{width:100%;border-collapse:collapse;}
+.atbl th{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.4);padding:.8rem 1rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.07);text-align:left;}
+.atbl td{padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.06);font-size:.87rem;vertical-align:middle;}
+.atbl tr:hover td{background:rgba(255,255,255,.025);}
+.atbl tr:last-child td{border-bottom:none;}
+.tag-wa{background:rgba(37,211,102,.15);color:#25D366;font-size:.7rem;font-weight:700;padding:.22rem .7rem;border-radius:50px;}
+.tag-ok{background:rgba(46,125,50,.2);color:#66BB6A;font-size:.7rem;padding:.22rem .7rem;border-radius:50px;}
+.tag-no{background:rgba(229,57,53,.18);color:#EF9A9A;font-size:.7rem;padding:.22rem .7rem;border-radius:50px;}
+
+/* Products admin */
+.tbl-img{width:44px;height:44px;border-radius:10px;background:var(--bk4);display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:1px solid rgba(255,255,255,.08);}
+.toggle-sw{position:relative;width:38px;height:20px;cursor:pointer;}
+.toggle-sw input{opacity:0;width:0;height:0;}
+.toggle-track{position:absolute;inset:0;background:rgba(255,255,255,.12);border-radius:20px;transition:background .2s;}
+.toggle-track::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:3px;left:3px;transition:transform .2s;}
+.toggle-sw input:checked + .toggle-track{background:var(--y);}
+.toggle-sw input:checked + .toggle-track::after{transform:translateX(18px);background:var(--bk);}
+.act-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);border-radius:8px;padding:.3rem .7rem;cursor:pointer;font-size:.8rem;transition:all .15s;}
+.act-btn:hover{background:rgba(255,255,255,.13);color:#fff;}
+.act-del{background:rgba(229,57,53,.12);border-color:rgba(229,57,53,.25);color:#EF9A9A;}
+.act-del:hover{background:rgba(229,57,53,.22);}
+
+/* FOOTER */
+footer{background:var(--bk2);border-top:1px solid rgba(255,255,255,.07);padding:3rem 2rem 1.5rem;}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;}
+.footer-brand{font-family:var(--fd);font-size:2rem;color:var(--y);margin-bottom:.6rem;}
+.footer-sub{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.6;max-width:280px;}
+.footer-h{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--y);margin-bottom:.9rem;}
+.footer-link{display:block;color:rgba(255,255,255,.45);font-size:.85rem;text-decoration:none;margin-bottom:.4rem;transition:color .2s;cursor:pointer;}
+.footer-link:hover{color:var(--y);}
+.footer-btm{max-width:1200px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.25);}
+.socials{display:flex;gap:.8rem;margin-top:1rem;}
+.soc{width:34px;height:34px;background:rgba(255,255,255,.07);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;font-size:.95rem;}
+.soc:hover{background:rgba(255,214,0,.15);}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem;}
+.toast{background:#1a2e1a;border:1px solid rgba(37,211,102,.3);color:#a5d6a7;padding:.75rem 1.2rem;border-radius:12px;font-size:.85rem;display:flex;align-items:center;gap:.6rem;animation:toastIn .3s ease;box-shadow:0 8px 30px rgba(0,0,0,.5);}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;}
+  .hero-img-wrap{order:-1;}
+  .burger-emoji{font-size:10rem;}
+  .feats-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .admin-grid{grid-template-columns:1fr;}
+  .cart-grid{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .sidebar{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOAST CONTAINER ══ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <div class="brand" onclick="showPage('home')">🍔 BURGER<span>KING</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" id="nav-home" onclick="showPage('home')">Accueil</button>
+    <button class="nav-link" id="nav-menu" onclick="showPage('menu')">Menu</button>
+    <button class="nav-link" id="nav-about" onclick="showPage('about')">À propos</button>
+    <button class="nav-link" id="nav-contact" onclick="showPage('contact')">Contact</button>
+    <button class="cart-nav" onclick="showPage('cart')">
+      🛒 Panier
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="nav-link" onclick="showPage('admin')" style="border:1px solid rgba(255,214,0,.2);color:var(--y);margin-left:.3rem;border-radius:50px;">⚙️ Admin</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════
+     HOME PAGE
+══════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">⭐⭐⭐⭐⭐ &nbsp;N°1 à Pointe-Noire</div>
+        <h1 class="hero-h1">GOÛTEZ<br>LA <span class="accent">DIFFÉRENCE</span></h1>
+        <p class="hero-sub">Des burgers généreux, des saveurs authentiques et une expérience premium — commandés en un clic sur WhatsApp.</p>
+        <div class="hero-btns">
+          <button class="btn-y" onclick="showPage('menu')">Voir le Menu →</button>
+          <button class="btn-o" onclick="showPage('cart')">🛒 Mon Panier</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-n">50+</div><div class="stat-l">Produits</div></div>
+          <div><div class="stat-n">1K+</div><div class="stat-l">Clients</div></div>
+          <div><div class="stat-n">4.9</div><div class="stat-l">Note moy.</div></div>
+          <div><div class="stat-n">30'</div><div class="stat-l">Livraison</div></div>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <div class="burger-emoji">🍔</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories pills -->
+  <div class="featured-row">
+    <div class="feat-pill" onclick="showPage('menu')">🍔 Burgers <span style="background:rgba(255,214,0,.15);color:var(--y);padding:.1rem .5rem;border-radius:50px;font-size:.72rem;margin-left:.3rem;">12</span></div>
+    <div class="feat-pill" onclick="showPage('menu')">🍟 Frites & Sides <span style="background:rgba(255,214,0,.15);color:var(--y);padding:.1rem .5rem;border-radius:50px;font-size:.72rem;margin-left:.3rem;">5</span></div>
+    <div class="feat-pill" onclick="showPage('menu')">🥤 Boissons <span style="background:rgba(255,214,0,.15);color:var(--y);padding:.1rem .5rem;border-radius:50px;font-size:.72rem;margin-left:.3rem;">8</span></div>
+    <div class="feat-pill" onclick="showPage('menu')">🍦 Desserts <span style="background:rgba(255,214,0,.15);color:var(--y);padding:.1rem .5rem;border-radius:50px;font-size:.72rem;margin-left:.3rem;">6</span></div>
+    <div class="feat-pill" onclick="showPage('menu')">🎁 Menus combinés <span style="background:rgba(255,214,0,.15);color:var(--y);padding:.1rem .5rem;border-radius:50px;font-size:.72rem;margin-left:.3rem;">4</span></div>
+  </div>
+
+  <!-- Popular products -->
+  <div style="background:var(--bk2);padding:80px 0;">
+    <div class="popular" style="padding:0 2rem;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <div class="sec-label">⭐ Les favoris</div>
+          <div class="sec-title">Produits <span>Populaires</span></div>
+          <div class="divider"></div>
+        </div>
+        <button class="btn-o" onclick="showPage('menu')">Tout voir →</button>
+      </div>
+      <div class="grid-4" id="popularGrid"></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-sec">
+    <div class="cta-inner">
+      <div class="sec-label">📲 Commande rapide</div>
+      <div class="sec-title" style="margin-bottom:.8rem;">Commandez via <span>WhatsApp</span></div>
+      <p style="color:rgba(255,255,255,.5);margin-bottom:2rem;font-size:.95rem;">Ajoutez vos produits au panier et passez commande en quelques secondes. Simple, rapide, sans application.</p>
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <button class="btn-y" onclick="showPage('menu')">🍔 Voir le Menu</button>
+        <button class="btn-wa" onclick="toast('Redirection vers WhatsApp... 📲','#25D366')">💬 Commander sur WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div style="padding:80px 0;background:var(--bk);">
+    <div class="feats">
+      <div class="feats-grid">
+        <div class="feat-card"><span class="feat-icon">⚡</span><strong style="font-size:1rem;">Livraison Rapide</strong><p style="color:rgba(255,255,255,.5);font-size:.85rem;margin-top:.5rem;">Votre commande livrée en moins de 30 minutes.</p></div>
+        <div class="feat-card"><span class="feat-icon">🥇</span><strong style="font-size:1rem;">Qualité Premium</strong><p style="color:rgba(255,255,255,.5);font-size:.85rem;margin-top:.5rem;">Ingrédients frais sélectionnés chaque matin.</p></div>
+        <div class="feat-card"><span class="feat-icon">📱</span><strong style="font-size:1rem;">Commande Facile</strong><p style="color:rgba(255,255,255,.5);font-size:.85rem;margin-top:.5rem;">Commandez via WhatsApp, sans application.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">🍔 BURGERKING</div>
+        <div class="footer-sub">Le meilleur fast-food de la ville. Saveurs authentiques, qualité premium.</div>
+        <div class="socials">
+          <div class="soc">📘</div><div class="soc">📸</div><div class="soc" style="color:#25D366;">💬</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-h">Navigation</div>
+        <a class="footer-link" onclick="showPage('home')">Accueil</a>
+        <a class="footer-link" onclick="showPage('menu')">Notre Menu</a>
+        <a class="footer-link" onclick="showPage('about')">À propos</a>
+        <a class="footer-link" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div>
+        <div class="footer-h">Horaires</div>
+        <div style="font-size:.84rem;color:rgba(255,255,255,.45);line-height:2;">
+          Lun – Ven<br><span style="color:#fff;">10h – 22h</span><br>
+          Sam – Dim<br><span style="color:#fff;">10h – 23h</span>
+        </div>
+        <div style="color:var(--y);font-size:.8rem;margin-top:.5rem;">🟢 Ouvert maintenant</div>
+      </div>
+      <div>
+        <div class="footer-h">Contact</div>
+        <div style="font-size:.84rem;color:rgba(255,255,255,.45);line-height:2.1;">
+          📍 Pointe-Noire, Congo<br>
+          📞 +242 06 000 0000<br>
+          ✉️ info@restaurant.cg
+        </div>
+      </div>
+    </div>
+    <div class="footer-btm">
+      <span>© 2025 BurgerKing Congo. Tous droits réservés.</span>
+      <span>Fait avec ❤️ au Congo 🇨🇬</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════
+     MENU PAGE
+══════════════════════ -->
+<div class="page" id="page-menu">
+  <div class="menu-hero">
+    <div class="menu-hero-inner">
+      <div class="sec-label">🍽️ Notre Menu</div>
+      <div class="sec-title">Découvrez nos <span>Saveurs</span></div>
+      <p style="color:rgba(255,255,255,.5);margin-top:.4rem;font-size:.92rem;">Des produits préparés avec passion pour votre plaisir.</p>
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input class="search-inp" id="searchInp" placeholder="Rechercher un produit..." oninput="filterMenu(this.value)">
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-sticky" id="catSticky">
+    <button class="cat-btn active" onclick="scrollToCat('all',this)">Tout voir</button>
+    <button class="cat-btn" onclick="scrollToCat('burgers',this)">🍔 Burgers</button>
+    <button class="cat-btn" onclick="scrollToCat('frites',this)">🍟 Frites & Sides</button>
+    <button class="cat-btn" onclick="scrollToCat('boissons',this)">🥤 Boissons</button>
+    <button class="cat-btn" onclick="scrollToCat('desserts',this)">🍦 Desserts</button>
+    <button class="cat-btn" onclick="scrollToCat('menus',this)">🎁 Menus</button>
+  </div>
+
+  <div class="menu-body" id="menuBody"></div>
+  <footer style="margin-top:0;">
+    <div class="footer-btm" style="max-width:1200px;margin:0 auto;padding:1rem 0;">
+      <span>© 2025 BurgerKing Congo</span>
+      <button class="btn-y" style="font-size:.8rem;padding:.4rem 1rem;" onclick="showPage('cart')">🛒 Voir le panier</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════
+     CART PAGE
+══════════════════════ -->
+<div class="page" id="page-cart">
+  <div class="menu-hero">
+    <div class="menu-hero-inner">
+      <div class="sec-label">🛒 Mon panier</div>
+      <div class="sec-title">Ma <span>Commande</span></div>
+    </div>
+  </div>
+  <div class="cart-page">
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     ABOUT PAGE
+══════════════════════ -->
+<div class="page" id="page-about">
+  <div class="menu-hero">
+    <div class="menu-hero-inner">
+      <div class="sec-label">🍔 Notre histoire</div>
+      <div class="sec-title">À <span>Propos</span> de Nous</div>
+      <p style="color:rgba(255,255,255,.5);margin-top:.4rem;font-size:.92rem;">Passionnés de gastronomie fast-food depuis 2019.</p>
+    </div>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:4rem 2rem;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:4rem;">
+      <div>
+        <div class="sec-label">Notre mission</div>
+        <div class="sec-title">La <span>Qualité</span> avant tout</div>
+        <div class="divider"></div>
+        <p style="color:rgba(255,255,255,.5);line-height:1.8;margin-top:.8rem;">Depuis notre ouverture, nous proposons des burgers généreux préparés avec des ingrédients soigneusement sélectionnés chaque matin. Notre cuisine est un vrai laboratoire de saveurs.</p>
+        <p style="color:rgba(255,255,255,.5);line-height:1.8;margin-top:.8rem;">Basés à Pointe-Noire, nous livrons rapidement dans toute la ville via WhatsApp.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        ${['🥩','Ingrédients frais','Sélectionnés chaque matin','⚡','Livraison rapide','Moins de 30 minutes','👨‍🍳','Chefs pros','+ de 10 ans d\'expérience','❤️','Satisfaction','4.9/5 en moyenne'].reduce((acc,v,i)=>{
+          if(i%3===0) acc+=`<div style="background:var(--bk3);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:1.5rem;text-align:center;"><div style="font-size:2rem;margin-bottom:.6rem;">${v}</div>`;
+          else if(i%3===1) acc+=`<strong style="font-size:.9rem;">${v}</strong>`;
+          else acc+=`<p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:.3rem;">${v}</p></div>`;
+          return acc;
+        },'')}
+      </div>
+    </div>
+    <!-- Timeline -->
+    <div class="sec-title" style="margin-bottom:2rem;">Notre <span>Parcours</span></div>
+    <div style="max-width:550px;">
+      ${[['2019','🏪','Ouverture','Premier restaurant à Pointe-Noire avec 10 recettes maison.'],
+         ['2021','📦','Expansion','30+ nouveaux produits et lancement de la livraison.'],
+         ['2023','📲','WhatsApp Order','Système de commande directe via WhatsApp.'],
+         ['2024','🏆','+1000 clients','Un millier de clients fidèles, note 4.9/5.']].map(([yr,ic,tit,desc])=>`
+      <div style="display:flex;gap:1.5rem;padding-bottom:2rem;position:relative;">
+        <div style="width:44px;height:44px;flex-shrink:0;background:rgba(255,214,0,.1);border:2px solid rgba(255,214,0,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">${ic}</div>
+        <div>
+          <div style="font-size:.75rem;color:var(--y);font-weight:700;letter-spacing:.06em;">${yr}</div>
+          <div style="font-weight:700;margin:.2rem 0 .3rem;">${tit}</div>
+          <div style="font-size:.84rem;color:rgba(255,255,255,.45);">${desc}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <footer>
+    <div class="footer-btm" style="max-width:1200px;margin:0 auto;padding:1rem 0;"><span>© 2025 BurgerKing Congo</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════
+     CONTACT PAGE
+══════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="menu-hero">
+    <div class="menu-hero-inner">
+      <div class="sec-label">📞 Nous contacter</div>
+      <div class="sec-title"><span>Contactez</span>-Nous</div>
+      <p style="color:rgba(255,255,255,.5);margin-top:.4rem;">Disponibles tous les jours de 10h à 22h.</p>
+    </div>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;">
+    <div>
+      <div class="sec-title" style="margin-bottom:2rem;">Nos <span>Coordonnées</span></div>
+      ${[['📍','Adresse','Avenue de la Paix, Pointe-Noire, Congo 🇨🇬'],
+         ['📞','Téléphone / WhatsApp','+242 06 000 0000'],
+         ['✉️','Email','info@restaurant.cg'],
+         ['⏰','Horaires','Lun – Dim : 10h00 – 22h30']].map(([ic,tit,val])=>`
+      <div style="display:flex;gap:1rem;margin-bottom:1.6rem;">
+        <div style="width:46px;height:46px;background:rgba(255,214,0,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">${ic}</div>
+        <div><div style="font-weight:700;font-size:.88rem;margin-bottom:.2rem;">${tit}</div><div style="color:rgba(255,255,255,.45);font-size:.85rem;">${val}</div></div>
+      </div>`).join('')}
+    </div>
+    <div style="background:var(--bk3);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:2rem;">
+      <div style="font-family:var(--fd);font-size:1.9rem;margin-bottom:.3rem;">Envoyez un <span style="color:var(--y)">message</span></div>
+      <p style="color:rgba(255,255,255,.4);font-size:.83rem;margin-bottom:1.5rem;">Ou commandez directement via WhatsApp 👇</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem;">
+        <input style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:.7rem 1rem;font-family:var(--ff);outline:none;" placeholder="Votre nom">
+        <input style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:.7rem 1rem;font-family:var(--ff);outline:none;" placeholder="votre@email.com">
+      </div>
+      <input style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:.7rem 1rem;font-family:var(--ff);outline:none;width:100%;margin-bottom:.9rem;" placeholder="Sujet">
+      <textarea style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:.7rem 1rem;font-family:var(--ff);outline:none;width:100%;resize:vertical;margin-bottom:1rem;" rows="4" placeholder="Votre message..."></textarea>
+      <div style="display:flex;gap:.8rem;">
+        <button class="btn-y" style="flex:1;" onclick="toast('Message envoyé ! Nous vous répondons sous 24h. ✉️')">📤 Envoyer</button>
+        <button class="btn-wa" onclick="toast('Redirection vers WhatsApp... 💬','#25D366')">💬 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-btm" style="max-width:1200px;margin:0 auto;padding:1rem 0;"><span>© 2025 BurgerKing Congo</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════
+     ADMIN PAGE
+══════════════════════ -->
+<div class="page" id="page-admin">
+  <div class="admin-wrap">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sb-section">Principal</div>
+      <button class="sb-link active" id="sb-dash" onclick="showAdmin('dash')"><span class="sb-icon">📊</span> Dashboard</button>
+      <div class="sb-section">Catalogue</div>
+      <button class="sb-link" id="sb-prods" onclick="showAdmin('prods')"><span class="sb-icon">🍔</span> Produits</button>
+      <button class="sb-link" id="sb-cats" onclick="showAdmin('cats')"><span class="sb-icon">📂</span> Catégories</button>
+      <div class="sb-section">Site</div>
+      <button class="sb-link" onclick="showPage('home')"><span class="sb-icon">🌐</span> Voir le site</button>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem;border-top:1px solid rgba(255,255,255,.07);">
+        <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem;">
+          <div style="width:34px;height:34px;background:rgba(255,214,0,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">👤</div>
+          <div><div style="font-size:.83rem;font-weight:600;">Administrateur</div><div style="font-size:.72rem;color:rgba(255,255,255,.35);">admin@restaurant.cg</div></div>
+        </div>
+        <button onclick="showPage('home')" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);border-radius:8px;padding:.45rem;width:100%;cursor:pointer;font-size:.82rem;font-family:var(--ff);">🚪 Déconnexion</button>
+      </div>
+    </div>
+
+    <!-- Admin Main -->
+    <div class="admin-main" id="adminMain"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════
+// DATA
+// ══════════════════════════════
+const products = [
+  {id:1,cat:'burgers',catName:'Burgers',name:'Burger Classic',desc:'Steak haché 100% bœuf, salade, tomate, sauce maison.',price:3500,promoPrice:null,emoji:'🍔',popular:true,promo:false,isNew:false,avail:true},
+  {id:2,cat:'burgers',catName:'Burgers',name:'Double Cheese',desc:'Double steak, double fromage fondu, oignons caramélisés.',price:4500,promoPrice:null,emoji:'🍔',popular:true,promo:false,isNew:false,avail:true},
+  {id:3,cat:'burgers',catName:'Burgers',name:'Crispy Chicken',desc:'Filet de poulet croustillant, sauce ranch, pickles.',price:4000,promoPrice:3200,emoji:'🍗',popular:false,promo:true,isNew:false,avail:true},
+  {id:4,cat:'burgers',catName:'Burgers',name:'BBQ Smoky',desc:'Steak fumé, bacon croustillant, sauce BBQ artisanale.',price:5000,promoPrice:null,emoji:'🥩',popular:false,promo:false,isNew:true,avail:true},
+  {id:5,cat:'burgers',catName:'Burgers',name:'Vegan Burger',desc:'Galette de légumes, avocat frais, salade verte.',price:3800,promoPrice:null,emoji:'🥑',popular:false,promo:false,isNew:false,avail:false},
+  {id:6,cat:'frites',catName:'Frites & Sides',name:'Frites Classic',desc:'Frites dorées croustillantes, sel de mer.',price:1000,promoPrice:null,emoji:'🍟',popular:true,promo:false,isNew:false,avail:true},
+  {id:7,cat:'frites',catName:'Frites & Sides',name:'Frites Épicées',desc:'Frites assaisonnées piment doux et paprika fumé.',price:1200,promoPrice:null,emoji:'🌶️',popular:false,promo:false,isNew:false,avail:true},
+  {id:8,cat:'frites',catName:'Frites & Sides',name:'Onion Rings',desc:'Rondelles d\'oignon croustillantes panées maison.',price:1500,promoPrice:null,emoji:'🧅',popular:false,promo:false,isNew:false,avail:true},
+  {id:9,cat:'boissons',catName:'Boissons',name:'Coca-Cola',desc:'Coca-Cola fraîchement servi, 50 cl.',price:800,promoPrice:null,emoji:'🥤',popular:true,promo:false,isNew:false,avail:true},
+  {id:10,cat:'boissons',catName:'Boissons',name:'Jus Tropical',desc:'Mélange mangue, passion, ananas.',price:1000,promoPrice:null,emoji:'🍹',popular:false,promo:false,isNew:false,avail:true},
+  {id:11,cat:'boissons',catName:'Boissons',name:'Milkshake Vanille',desc:'Milkshake crémeux à la vanille bourbon.',price:1500,promoPrice:null,emoji:'🍦',popular:false,promo:false,isNew:true,avail:true},
+  {id:12,cat:'desserts',catName:'Desserts',name:'Sundae Chocolat',desc:'Glace vanille nappée sauce chocolat chaud.',price:1200,promoPrice:null,emoji:'🍨',popular:false,promo:false,isNew:false,avail:true},
+  {id:13,cat:'desserts',catName:'Desserts',name:'Cookie Géant',desc:'Cookie fait maison, pépites de chocolat fondantes.',price:800,promoPrice:null,emoji:'🍪',popular:false,promo:false,isNew:false,avail:true},
+  {id:14,cat:'menus',catName:'Menus',name:'Menu Classic',desc:'Burger Classic + Frites + Boisson. Économisez 700 FCFA !',price:5500,promoPrice:4800,emoji:'🎁',popular:true,promo:true,isNew:false,avail:true},
+  {id:15,cat:'menus',catName:'Menus',name:'Menu Double Cheese',desc:'Double Cheese + Frites Épicées + Boisson.',price:6500,promoPrice:5800,emoji:'🎁',popular:false,promo:true,isNew:false,avail:true},
+];
+
+let cart = {};
+
+function fmt(n){return n.toLocaleString('fr-FR')+' FCFA';}
+function effectivePrice(p){return p.promo&&p.promoPrice?p.promoPrice:p.price;}
+
+// ══════════════════════════════
+// CART LOGIC
+// ══════════════════════════════
+function addToCart(id, btn){
+  const p = products.find(x=>x.id===id);
+  if(!p||!p.avail) return;
+  cart[id] = (cart[id]||0)+1;
+  updateBadge();
+  if(btn){btn.textContent='✓ Ajouté';btn.classList.add('added');btn.disabled=true;setTimeout(()=>{btn.textContent='+ Ajouter';btn.classList.remove('added');btn.disabled=false;},1400);}
+  toast(`${p.emoji} ${p.name} ajouté au panier !`);
+}
+function removeFromCart(id){delete cart[id];updateBadge();renderCart();}
+function updateQty(id,q){if(q<1){removeFromCart(id);return;}cart[id]=q;updateBadge();renderCart();}
+function updateBadge(){
+  const total=Object.values(cart).reduce((a,b)=>a+b,0);
+  const b=document.getElementById('cartBadge');
+  b.textContent=total;b.style.display=total?'flex':'none';
+}
+function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>{const p=products.find(x=>x.id==id);return s+(p?effectivePrice(p)*q:0);},0);}
+
+// ══════════════════════════════
+// RENDER PRODUCT CARD
+// ══════════════════════════════
+function renderCard(p, compact=false){
+  const ep = effectivePrice(p);
+  const priceHtml = p.promo&&p.promoPrice
+    ? `<div><span class="price-old">${fmt(p.price)}</span><span class="price">${fmt(p.promoPrice)}</span></div>`
+    : `<span class="price">${fmt(p.price)}</span>`;
+  const badgesHtml = [
+    p.popular?`<span class="badge b-pop">⭐ POPULAIRE</span>`:'',
+    p.promo?`<span class="badge b-promo">🔥 PROMO</span>`:'',
+    p.isNew?`<span class="badge b-new">✨ NOUVEAU</span>`:'',
+    !p.avail?`<span class="badge b-out">RUPTURE</span>`:'',
+  ].filter(Boolean).join('');
+  const btnHtml = p.avail
+    ? `<button class="add-btn" onclick="addToCart(${p.id},this)">+ Ajouter</button>`
+    : `<button class="add-btn" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.4);cursor:not-allowed;" disabled>Indisponible</button>`;
+  return `
+  <div class="pcard">
+    <div class="badges">${badgesHtml}</div>
+    <div class="pcard-img">${p.emoji}</div>
+    <div class="pcard-body">
+      <div class="pcard-cat">${p.catName}</div>
+      <div class="pcard-name">${p.name}</div>
+      <div class="pcard-desc">${p.desc}</div>
+      <div class="pcard-foot">${priceHtml}${btnHtml}</div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════
+// HOME — popular
+// ══════════════════════════════
+function renderPopular(){
+  const pop = products.filter(p=>p.popular).slice(0,8);
+  document.getElementById('popularGrid').innerHTML = pop.map(p=>renderCard(p)).join('');
+}
+
+// ══════════════════════════════
+// MENU
+// ══════════════════════════════
+const cats=[
+  {id:'burgers',label:'🍔 Burgers'},
+  {id:'frites',label:'🍟 Frites & Sides'},
+  {id:'boissons',label:'🥤 Boissons'},
+  {id:'desserts',label:'🍦 Desserts'},
+  {id:'menus',label:'🎁 Menus'},
+];
+function renderMenu(filter=''){
+  const body=document.getElementById('menuBody');
+  body.innerHTML=cats.map(c=>{
+    const prods=products.filter(p=>p.cat===c.id&&(!filter||p.name.toLowerCase().includes(filter)||p.desc.toLowerCase().includes(filter)));
+    if(!prods.length) return '';
+    return `<div class="cat-section" id="sec-${c.id}">
+      <div class="cat-head">${c.label}</div>
+      <div class="grid-4">${prods.map(p=>renderCard(p)).join('')}</div>
+    </div>`;
+  }).join('');
+}
+function filterMenu(v){renderMenu(v.toLowerCase());}
+function scrollToCat(id,btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(id==='all'){window.scrollTo({top:document.querySelector('.cat-sticky').offsetTop-10,behavior:'smooth'});return;}
+  const el=document.getElementById('sec-'+id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ══════════════════════════════
+// CART RENDER
+// ══════════════════════════════
+function renderCart(){
+  const entries=Object.entries(cart);
+  const cc=document.getElementById('cartContent');
+  if(!entries.length){
+    cc.innerHTML=`<div style="text-align:center;padding:80px 20px;">
+      <div style="font-size:5rem;opacity:.2;">🛒</div>
+      <div style="font-family:var(--fd);font-size:2.2rem;margin:1rem 0 .5rem;">Panier vide</div>
+      <p style="color:rgba(255,255,255,.4);margin-bottom:1.5rem;">Ajoutez des produits depuis notre menu.</p>
+      <button class="btn-y" onclick="showPage('menu')">🍽️ Voir le Menu</button>
+    </div>`;
+    return;
+  }
+  const total=cartTotal();
+  const itemsHtml=entries.map(([id,qty])=>{
+    const p=products.find(x=>x.id==id);if(!p)return'';
+    const ep=effectivePrice(p);
+    const sub=ep*qty;
+    return `<div class="cart-row">
+      <div class="cart-thumb">${p.emoji}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="cart-name">${p.name}</div>
+        <div class="cart-sub">${fmt(ep)} / unité</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-b" onclick="updateQty(${id},${qty-1})">−</button>
+        <span class="qty-v">${qty}</span>
+        <button class="qty-b" onclick="updateQty(${id},${qty+1})">+</button>
+      </div>
+      <div class="cart-price">${fmt(sub)}</div>
+      <button class="rm-btn" onclick="removeFromCart(${id})" title="Retirer">✕</button>
+    </div>`;
+  }).join('');
+  const waMsg = `Bonjour BurgerKing Congo 🍔\nJe souhaite commander :\n`
+    + entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return p?`• ${p.name} x${q} — ${fmt(effectivePrice(p)*q)}`:''}).filter(Boolean).join('\n')
+    + `\n\n💰 Total : ${fmt(total)}\n\nMerci ! 🙏`;
+
+  cc.innerHTML=`<div class="cart-grid">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;">
+        <span style="font-weight:600;">${entries.reduce((s,[,q])=>s+q,0)} article(s)</span>
+        <button onclick="cart={};updateBadge();renderCart();" style="background:rgba(229,57,53,.12);border:1px solid rgba(229,57,53,.25);color:#EF9A9A;border-radius:8px;padding:.35rem .8rem;cursor:pointer;font-size:.8rem;font-family:var(--ff);">🗑️ Vider</button>
+      </div>
+      <div class="cart-box">${itemsHtml}</div>
+      <button class="btn-o" style="margin-top:1rem;font-size:.88rem;" onclick="showPage('menu')">← Continuer mes achats</button>
+    </div>
+    <div class="summary">
+      <div style="font-family:var(--fd);font-size:1.5rem;margin-bottom:1rem;">Résumé</div>
+      <div class="sum-row"><span>Sous-total</span><span>${fmt(total)}</span></div>
+      <div class="sum-row"><span>Livraison</span><span style="color:var(--y);font-weight:600;">À confirmer</span></div>
+      <div class="sum-total"><span>Total</span><span>${fmt(total)}</span></div>
+      <button class="wa-order" onclick="placeOrder()">💬 Commander sur WhatsApp</button>
+      <p style="text-align:center;font-size:.75rem;color:rgba(255,255,255,.3);margin-top:.8rem;">🔒 Commande sécurisée via WhatsApp</p>
+      <div class="msg-preview">📋 Aperçu du message :\n${waMsg}</div>
+    </div>
+  </div>`;
+}
+
+function placeOrder(){
+  toast('Redirection vers WhatsApp... 📲 Commande envoyée !','#25D366');
+  setTimeout(()=>{cart={};updateBadge();renderCart();},1800);
+}
+
+// ══════════════════════════════
+// ADMIN RENDER
+// ══════════════════════════════
+function renderAdminDash(){
+  const orders=[{id:101,date:'22/04 14:32',items:3,total:9500},{id:100,date:'22/04 11:15',items:2,total:6800},{id:99,date:'21/04 20:08',items:4,total:14200},{id:98,date:'21/04 18:45',items:1,total:4500},{id:97,date:'20/04 13:10',items:2,total:7300}];
+  const days=['16/04','17/04','18/04','19/04','20/04','21/04','22/04'];
+  const vals=[3,7,5,9,6,12,8];
+  const mx=Math.max(...vals);
+  const bars=vals.map((v,i)=>`<div class="bar" data-val="${v}" style="height:${Math.max((v/mx)*100,5)}%" title="${days[i]}: ${v} commandes"></div>`).join('');
+  const topProds=products.filter(p=>p.popular).slice(0,5);
+
+  document.getElementById('adminMain').innerHTML=`
+  <div class="admin-topbar">
+    <div class="admin-title">📊 Dashboard</div>
+    <span style="font-size:.8rem;color:rgba(255,255,255,.3);">22 Avril 2025</span>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div style="display:flex;justify-content:space-between;"><div><div class="s-num">47</div><div class="s-lbl">Commandes total</div></div><div class="s-icon">📦</div></div><div style="font-size:.73rem;color:rgba(255,255,255,.35);margin-top:.6rem;">Aujourd'hui : <span style="color:var(--y);">8</span></div></div>
+    <div class="stat-card"><div style="display:flex;justify-content:space-between;"><div><div class="s-num">187 500</div><div class="s-lbl">Revenus estimés (FCFA)</div></div><div class="s-icon">💰</div></div></div>
+    <div class="stat-card"><div style="display:flex;justify-content:space-between;"><div><div class="s-num">15</div><div class="s-lbl">Produits actifs</div></div><div class="s-icon">🍔</div></div></div>
+    <div class="stat-card"><div style="display:flex;justify-content:space-between;"><div><div class="s-num">94</div><div class="s-lbl">Clics WhatsApp</div></div><div class="s-icon">📲</div></div><div style="font-size:.73rem;color:rgba(255,255,255,.35);margin-top:.6rem;">Ajouts panier : <span style="color:var(--y);">231</span></div></div>
+  </div>
+  <div class="admin-grid">
+    <div class="acard">
+      <div class="acard-head">📈 Commandes (7 derniers jours) <span style="margin-left:auto;font-size:.72rem;color:rgba(255,255,255,.35);">50 cette semaine</span></div>
+      <div class="acard-body">
+        <div class="chart">${bars}</div>
+        <div class="chart-lbls">${days.map(d=>`<span class="chart-lbl">${d}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="acard">
+      <div class="acard-head">🔥 Top produits (panier)</div>
+      ${topProds.map((p,i)=>`<div style="display:flex;align-items:center;gap:.9rem;padding:.7rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.06);">
+        <span style="font-size:.72rem;font-weight:700;color:rgba(255,255,255,.25);width:16px;">${i+1}</span>
+        <span style="font-size:1.3rem;">${p.emoji}</span>
+        <div style="flex:1;font-size:.84rem;font-weight:600;">${p.name}</div>
+        <span style="background:rgba(255,214,0,.12);color:var(--y);font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:50px;">${Math.floor(Math.random()*30)+10}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="acard">
+    <div class="acard-head">🕐 Commandes récentes</div>
+    <table class="atbl">
+      <thead><tr><th>#</th><th>Date</th><th>Articles</th><th>Total</th><th>Statut</th></tr></thead>
+      <tbody>${orders.map(o=>`<tr>
+        <td style="color:rgba(255,255,255,.3);font-size:.78rem;">#${o.id}</td>
+        <td>${o.date}</td>
+        <td><span style="color:rgba(255,255,255,.55);">${o.items} article(s)</span></td>
+        <td style="color:var(--y);font-weight:700;">${fmt(o.total)}</td>
+        <td><span class="tag-wa">💬 WhatsApp</span></td>
+      </tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
+function renderAdminProds(){
+  document.getElementById('adminMain').innerHTML=`
+  <div class="admin-topbar">
+    <div class="admin-title">🍔 Produits</div>
+    <button class="btn-y" style="font-size:.85rem;padding:.55rem 1.3rem;" onclick="toast('Formulaire de création ouvert ✏️')">+ Nouveau produit</button>
+  </div>
+  <div style="background:var(--bk3);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1rem 1.2rem;margin-bottom:1.2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+    <input style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:.55rem .9rem;font-family:var(--ff);flex:1;min-width:160px;outline:none;" placeholder="🔍 Rechercher...">
+    <select style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:.55rem .9rem;font-family:var(--ff);cursor:pointer;"><option>Toutes catégories</option>${cats.map(c=>`<option>${c.label}</option>`).join('')}</select>
+    <select style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:.55rem .9rem;font-family:var(--ff);cursor:pointer;"><option>Tous statuts</option><option>Disponible</option><option>Rupture</option></select>
+  </div>
+  <div class="acard">
+    <table class="atbl">
+      <thead><tr><th>Produit</th><th>Catégorie</th><th>Prix</th><th>Badges</th><th>Dispo</th><th>Actions</th></tr></thead>
+      <tbody>${products.map(p=>`<tr>
+        <td><div style="display:flex;align-items:center;gap:.9rem;">
+          <div class="tbl-img">${p.emoji}</div>
+          <div><div style="font-weight:600;font-size:.88rem;">${p.name}</div><div style="font-size:.72rem;color:rgba(255,255,255,.3);">${p.desc.substring(0,40)}...</div></div>
+        </div></td>
+        <td style="color:rgba(255,255,255,.5);font-size:.84rem;">${p.catName}</td>
+        <td>${p.promo&&p.promoPrice?`<span style="text-decoration:line-through;color:rgba(255,255,255,.3);font-size:.78rem;">${fmt(p.price)}</span><br><span style="color:var(--y);font-weight:700;">${fmt(p.promoPrice)}</span>`:`<span style="color:var(--y);font-weight:700;">${fmt(p.price)}</span>`}</td>
+        <td>${[p.popular?'<span style="background:rgba(255,193,7,.18);color:#FFC107;font-size:.68rem;padding:.2rem .55rem;border-radius:50px;">⭐ Pop</span>':'',p.promo?'<span style="background:rgba(229,57,53,.18);color:#EF9A9A;font-size:.68rem;padding:.2rem .55rem;border-radius:50px;">🔥 Promo</span>':'',p.isNew?'<span style="background:rgba(21,101,192,.25);color:#90CAF9;font-size:.68rem;padding:.2rem .55rem;border-radius:50px;">✨ Nouveau</span>':''].filter(Boolean).join(' ')||'<span style="color:rgba(255,255,255,.2);font-size:.78rem;">—</span>'}</td>
+        <td>
+          <label class="toggle-sw">
+            <input type="checkbox" ${p.avail?'checked':''} onchange="toggleProd(${p.id},this)">
+            <span class="toggle-track"></span>
+          </label>
+        </td>
+        <td><div style="display:flex;gap:.5rem;">
+          <button class="act-btn" onclick="toast('Modification de ${p.name} ✏️')">✏️</button>
+          <button class="act-btn act-del" onclick="toast('Produit supprimé ✓','#E53935')">🗑️</button>
+        </div></td>
+      </tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
+function toggleProd(id, cb){
+  const p=products.find(x=>x.id===id);
+  if(p){p.avail=cb.checked;toast(p.avail?`✅ ${p.name} — Disponible`:`❌ ${p.name} — Rupture de stock`,p.avail?'#25D366':'#E53935');}
+}
+
+function renderAdminCats(){
+  document.getElementById('adminMain').innerHTML=`
+  <div class="admin-topbar">
+    <div class="admin-title">📂 Catégories</div>
+    <button class="btn-y" style="font-size:.85rem;padding:.55rem 1.3rem;" onclick="toast('Formulaire de création ouvert ✏️')">+ Nouvelle catégorie</button>
+  </div>
+  <div class="acard">
+    <table class="atbl">
+      <thead><tr><th>Icône</th><th>Nom</th><th>Slug</th><th>Produits</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody>${cats.map(c=>{
+        const cnt=products.filter(p=>p.cat===c.id).length;
+        return `<tr>
+          <td style="font-size:1.7rem;">${c.label.split(' ')[0]}</td>
+          <td style="font-weight:600;">${c.label.split(' ').slice(1).join(' ')}</td>
+          <td><code style="color:rgba(255,255,255,.35);font-size:.78rem;">${c.id}</code></td>
+          <td><span style="background:rgba(255,214,0,.1);color:var(--y);padding:.2rem .6rem;border-radius:50px;font-size:.78rem;font-weight:700;">${cnt}</span></td>
+          <td><span class="tag-ok">Actif</span></td>
+          <td><div style="display:flex;gap:.5rem;">
+            <button class="act-btn" onclick="toast('Modification de la catégorie ✏️')">✏️</button>
+            <button class="act-btn act-del" onclick="toast('Erreur : catégorie contient des produits','#E53935')">🗑️</button>
+          </div></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
+function showAdmin(section){
+  ['dash','prods','cats'].forEach(s=>{
+    const el=document.getElementById('sb-'+s);
+    if(el) el.classList.remove('active');
+  });
+  const el=document.getElementById('sb-'+section);
+  if(el) el.classList.add('active');
+  if(section==='dash') renderAdminDash();
+  else if(section==='prods') renderAdminProds();
+  else if(section==='cats') renderAdminCats();
+}
+
+// ══════════════════════════════
+// PAGE NAVIGATION
+// ══════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const navEl=document.getElementById('nav-'+id);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='menu') renderMenu();
+  if(id==='cart') renderCart();
+  if(id==='admin'){showAdmin('dash');}
+}
+
+// ══════════════════════════════
+// TOAST
+// ══════════════════════════════
+function toast(msg, color='#2E7D32'){
+  const wrap=document.getElementById('toastWrap');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.style.borderColor=color+'55';
+  el.style.background=color+'22';
+  el.style.color='#fff';
+  el.innerHTML=`<span style="font-size:1rem;">✓</span> ${msg}`;
+  wrap.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+
+// ══════════════════════════════
+// INIT
+// ══════════════════════════════
+renderPopular();
+updateBadge();
+</script>
+</body>
+</html>
